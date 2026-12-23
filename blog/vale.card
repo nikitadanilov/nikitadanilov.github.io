@@ -57,7 +57,7 @@ To use ideal elements, one assumes that they follow normal rules of the language
 burden the implementors of the language precisely because the ideal elements are
 not computed. Under that assumption, one can reason about properties of ideal
 elements.
-/ += . "semantics" -> <a href="http://en.wikipedia.org/wiki/Semantics_(computer_science)
+/ += . "semantics" -> http://en.wikipedia.org/wiki/Semantics_(computer_science)
 
 As a simplest example, an ideal variable can be used to record the sequence of
 calls to a certain function:
