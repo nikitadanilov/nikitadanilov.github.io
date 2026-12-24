@@ -3,6 +3,9 @@ span.annotation span.annotation { padding-bottom:4px; }
 span.annotation span.annotation span.annotation { padding-bottom:6px; }
 span.annotation span.annotation span.annotation span.annotation { padding-bottom:8px; }
 span.frag-id { color: #aaaaaa; font-size: 15px; }
+div.footnotes { border-top: 1px solid #cccccc; margin-top: 1em; padding-top: 0.5em; font-size: 80%; }
+p.footnote { margin: 0.2em 0; }
+a.footnote-ref { color: #aaaaaa; margin-right: 0.5em; }
 span.linktarget { border-bottom: 2px solid; }
 
 .column {
@@ -47,6 +50,9 @@ mjx-container[display="true"] {
 }
 mjx-container:not([display="true"]) {
     font-size: 1em !important;
+}
+.image {
+  text-align: center;
 }
 .align-left {
   display: inline-block;
@@ -195,17 +201,145 @@ max-width: 100%;
 margin: auto;
 background-color: #fefefe;
 }
-header {
-background-color: #ebebeb;
-padding: 20px;
-font-size: 30px; font-family: "LCMSS8", "URW Palladio L", Palatino, Baskerville, Menlo, Consolas, Monaco;
-border-radius: 15px 15px 0 0; /* top-left, top-right, bottom-right, bottom-left */
+.column > header {
+background: transparent;
+border-radius: 0;
+border-bottom: 1px solid #dce1df;
+padding: 36px 0 24px;
+margin-bottom: 24px;
+color: #202724;
+font-family: "LCMSS8", "URW Palladio L", Palatino, Baskerville, Menlo, Consolas, Monaco;
+font-size: clamp(30px, 3vw, 42px);
+font-weight: 400;
+line-height: 1.16;
+text-wrap: balance;
 }
-footer {
-background-color: #ebebeb;
-padding: 20px;
-border-radius: 0 0 15px 15px; /* top-left, top-right, bottom-right, bottom-left */
-font-size: 20px; font-family: "TeXGyrePagella Regular", "URW Palladio L", Palatino, Baskerville, Menlo, Consolas, Monaco;
+.column > header > a.card-link {
+color: inherit;
+background: transparent;
+text-decoration: none;
+}
+.column > header > a.card-link:hover {
+text-decoration: underline;
+text-decoration-thickness: 1px;
+text-underline-offset: 0.14em;
+}
+.column > header > a.card-link:focus-visible {
+outline: 2px solid #537a68;
+outline-offset: 4px;
+border-radius: 2px;
+}
+.column > footer {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 12px 24px;
+background: transparent;
+border-radius: 0;
+border-top: 1px solid #dce1df;
+padding: 18px 0 28px;
+margin-top: 36px;
+color: #68776e;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+font-size: 13px;
+line-height: 1.4;
+}
+.series-links {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 8px 18px;
+min-width: 0;
+}
+.series-nav {
+display: inline-flex;
+align-items: center;
+white-space: nowrap;
+}
+.column > footer .series-nav > a,
+.column > footer .series-nav > .is-disabled {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+min-width: 36px;
+min-height: 36px;
+box-sizing: border-box;
+border-radius: 5px;
+color: #42554b;
+text-decoration: none;
+}
+.column > footer .series-index {
+padding: 0 10px;
+font-size: 12px;
+font-weight: 550;
+letter-spacing: 0.045em;
+}
+.column > footer .series-prev,
+.column > footer .series-next {
+font-size: 19px;
+font-weight: 400;
+}
+.column > footer .series-nav > .is-disabled {
+color: #c7cfca;
+}
+.column > footer .series-nav > a:hover {
+background: #edf2ef;
+color: #202724;
+text-decoration: none;
+}
+.column > footer .series-nav > a:focus-visible {
+outline: 2px solid #537a68;
+outline-offset: 3px;
+}
+.article-date {
+margin-left: auto;
+color: #68776e;
+font-size: 12px;
+font-variant-numeric: tabular-nums;
+white-space: nowrap;
+}
+.series-flat > .column {
+scroll-margin-top: 20px;
+}
+.series-flat > .column + .column {
+margin-top: 24px;
+}
+.series-flat .image img {
+max-width: 100%;
+height: auto;
+}
+.series-flat mjx-container[display="true"] {
+max-width: 100%;
+overflow-x: auto;
+overflow-y: hidden;
+padding-block: 0.25em;
+}
+.series-flat code.inline {
+white-space: pre-wrap;
+overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+.column > header {
+padding-top: 28px;
+padding-bottom: 20px;
+}
+.column > footer {
+padding-top: 14px;
+}
+.series-flat mjx-container:not([display="true"]) {
+display: inline-block;
+max-width: 100%;
+overflow-x: auto;
+overflow-y: hidden;
+vertical-align: middle;
+}
+.series-flat .margin-left,
+.series-flat .margin-right {
+float: none;
+max-width: 100%;
+margin: 1em 0;
+text-align: left;
+}
 }
 td { padding: 10px 20px; }
 table.no-borders thead th {
